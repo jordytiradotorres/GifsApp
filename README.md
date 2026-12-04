@@ -1,125 +1,65 @@
 # Gifs App
 
-Aplicación frontend para buscar y explorar GIFs en tiempo real utilizando la API de Giphy. Este proyecto refleja mi capacidad para construir interfaces modernas, consumir APIs externas, estructurar lógica de negocio y escribir pruebas confiables con React y TypeScript.
+Buscador de GIFs con React y TypeScript que consume la API de Giphy. Incluye historial de búsquedas, hooks personalizados y pruebas automatizadas de acciones, hooks y componentes.
 
-## Descripción del proyecto
-
-Gifs App es una aplicación de búsqueda de GIFs diseñada para ofrecer una experiencia rápida, intuitiva y visualmente clara. Permite al usuario ingresar una palabra clave, consultar resultados en tiempo real y reutilizar búsquedas previas sin necesidad de escribir nuevamente el término.
-
-El proyecto está desarrollado con una arquitectura modular y componentes reutilizables, apostando por buenas prácticas de mantenibilidad, separación de responsabilidades y escalabilidad. También incluye pruebas unitarias para validar el comportamiento principal de la aplicación y asegurar la calidad del código.
-
-## Objetivo
-
-Demostrar habilidades en:
-
-- Desarrollo de interfaces con React
-- Tipado fuerte con TypeScript
-- Consumo de APIs REST
-- Manejo de estado y hooks personalizados
-- Diseño de componentes reutilizables
-- Testing de aplicaciones frontend
-- Organización de proyectos para entornos profesionales
-
-## Tecnologías utilizadas
-
-- React
-- TypeScript
-- Vite
-- Axios
-- Vitest
-- Testing Library
-- CSS
+[Ver demo](https://proyecto-react-gifs.netlify.app/) · [Repositorio](https://github.com/jordytiradotorres/GifsApp)
 
 ## Funcionalidades
 
-- Búsqueda de GIFs por palabra clave
-- Carga dinámica de resultados desde la API de Giphy
-- Historial de búsquedas recientes
-- Interacción con búsquedas previas
-- Componentes reutilizables y modularizados
-- Pruebas unitarias y de integración para hooks y componentes
-- Estructura optimizada para crecimiento del proyecto
+- Buscar GIFs por palabra clave.
+- Consultar y reutilizar búsquedas anteriores durante la sesión.
+- Mostrar resultados mediante componentes reutilizables.
+- Separar consultas HTTP, tipos, lógica de estado y presentación.
 
-## Estructura del proyecto
+## Stack
 
-```bash
-src/
-├── gifs/
-│   ├── actions/
-│   ├── api/
-│   ├── components/
-│   ├── hooks/
-│   └── interfaces/
-├── shared/
-│   └── components/
-├── mock-data/
-├── GifsApp.tsx
-├── main.tsx
-├── index.css
-└── ...
-```
+React · TypeScript · Vite · Axios · Vitest · Testing Library · CSS
 
-## Requisitos
+## Ejecutar localmente
 
-- Node.js 18+
-- npm o pnpm
+Requiere Node.js y pnpm.
 
-## Instalación
-
-1. Clona el repositorio:
-```bash
-git clone https://github.com/tu-usuario/gifs-app.git
-```
-
-2. Accede al proyecto:
-```bash
-cd gifs-app
-```
-
-3. Instala las dependencias:
-```bash
+```sh
+git clone https://github.com/jordytiradotorres/GifsApp.git
+cd GifsApp
 pnpm install
 ```
 
-## Ejecución
+Copia `.env-template` a `.env` y configura tu clave de Giphy en la variable que utiliza el código:
 
-```bash
+```env
+VITE_GHIPY_APY_KEY=tu_clave_de_giphy
+```
+
+El nombre conserva la escritura actual del proyecto. Las variables `VITE_` se incorporan al frontend; utiliza una clave apropiada para uso desde navegador.
+
+```sh
 pnpm dev
 ```
 
-Esto levantará la aplicación en modo de desarrollo con Vite.
+## Pruebas y build
 
-## Scripts disponibles
-
-```bash
-pnpm dev       # Ejecuta la aplicación en desarrollo
-pnpm build     # Genera la versión de producción
-pnpm preview   # Previsualiza la build generada
-pnpm test      # Ejecuta pruebas con Vitest
-pnpm coverage  # Genera reporte de cobertura
-pnpm lint      # Ejecuta análisis estático
+```sh
+pnpm test:only  # Pruebas en una sola ejecución
+pnpm test       # Pruebas en modo watch
+pnpm coverage   # Reporte de cobertura
+pnpm lint       # Análisis estático
+pnpm build      # Ejecuta pruebas y genera la versión de producción
+pnpm preview    # Sirve el build localmente
 ```
 
-## Testing
+Las pruebas cubren consultas a Giphy, hooks y componentes utilizando Vitest, Testing Library y respuestas HTTP simuladas.
 
-El proyecto incluye pruebas para validar la lógica principal, hooks personalizados y componentes de la interfaz. Esto demuestra atención a la calidad del código y la robustez de la aplicación.
+## Organización
 
-```bash
-pnpm test
-```
+- `src/gifs/actions/` y `src/gifs/api/`: consultas y cliente HTTP.
+- `src/gifs/hooks/`: lógica de búsqueda y estado.
+- `src/gifs/components/`: listado e historial de consultas.
+- `src/gifs/interfaces/`: contratos y tipos.
+- `src/shared/components/`: componentes compartidos.
 
-## Aprendizajes y enfoque del proyecto
-
-Este proyecto forma parte de una ruta de aprendizaje enfocada en React moderno y buenas prácticas de frontend. A lo largo del desarrollo se aplicaron conceptos esenciales como:
-
-- Componentización
-- Manejo de props y estados
-- Hooks personalizados
-- Consumo de APIs con async/await
-- Testing frontend con Vitest + Testing Library
-- Organización del código para proyectos profesionales
+Proyecto de práctica de React y testing frontend.
 
 ## Autor
 
-Jordy Tirado Torres 
-LinkedIn: [https://linkedin.com/in/tu-perfil](https://www.linkedin.com/in/jordytiradotorres-developer/)
+[Jordy Tirado Torres](https://www.linkedin.com/in/jordytiradotorres-developer/)
